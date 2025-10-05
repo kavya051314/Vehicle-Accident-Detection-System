@@ -1,0 +1,14 @@
+int vib=2;
+void setup(){
+  pinMode(vib,INPUT);
+  Serial.begin(9600);
+}
+void loop(){
+  if(digitalRead(vib)==HIGH){
+    Serial.println("AT+CMGS=\"+91XXXXXXXXXX\"");
+    delay(1000);
+    Serial.println("Accident detected! Help needed!");
+    Serial.write(26);
+    delay(10000);
+  }
+}
